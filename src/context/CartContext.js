@@ -11,15 +11,25 @@ export const CartProvider = ({ children }) => {
     localStorage.setItem("cart", JSON.stringify(cart));
   }, [cart]);
 
-  const addToCart = (product) => {
+  const addToCart = (product, quantity = 1) => {
+    const quantityToAdd = Math.max(1, Math.floor(Number(quantity) || 1));
     const exist = cart.find(p => p._id === product._id);
     if (exist) {
       setCart(cart.map(p =>
-        p._id === product._id ? { ...p, qty: p.qty + 1 } : p
+        p._id === product._id ? { ...p, qty: p.qty + quantityToAdd } : p
       ));
     } else {
-      setCart([...cart, { ...product, qty: 1 }]);
+      setCart([...cart, { ...product, qty: quantityToAdd }]);
     }
+  };
+
+  const updateQuantity = (id, quantity) => {
+    const updatedQuantity = Math.max(1, Math.floor(Number(quantity) || 1));
+    setCart(currentCart =>
+      currentCart.map(item =>
+        item._id === id ? { ...item, qty: updatedQuantity } : item
+      )
+    );
   };
 
   const removeFromCart = (id) => {
@@ -29,7 +39,9 @@ export const CartProvider = ({ children }) => {
   const clearCart = () => setCart([]);
 
   return (
-    <CartContext.Provider value={{ cart, addToCart, removeFromCart, clearCart }}>
+    <CartContext.Provider
+      value={{ cart, addToCart, updateQuantity, removeFromCart, clearCart }}
+    >
       {children}
     </CartContext.Provider>
   );

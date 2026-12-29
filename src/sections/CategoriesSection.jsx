@@ -23,22 +23,31 @@ function CategoriesSection() {
   ];
 
   return (
-    <section className="categories-section mt-2">
-      <div className="container">
-        <h3 className="text-center mb-4 categories-section-title">
-          Explore Our Categories
-        </h3>
+    <section className="categories-section buyvora-luxe-categories">
+      <div className="container luxe-categories-inner">
+        <div className="luxe-section-heading">
+          <div>
+            <p className="categories-eyebrow">Shop by department</p>
+            <h2 className="categories-section-title">
+              A world of essentials,
+              <em> thoughtfully curated.</em>
+            </h2>
+          </div>
+          <Link to="/shop" className="luxe-view-all">
+            View all products <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
 
-        <div className="row g-3 justify-content-center">
-          {categories.map((cat, idx) => (
-            <div className="col-6 col-md-3" key={idx}>
-              <Link
-                to={`/shop?category=${encodeURIComponent(cat.title)}`}
-                style={{ textDecoration: "none" }}
-              >
-                <CategoryCard title={cat.title} image={cat.image} />
-              </Link>
-            </div>
+        <div className="category-grid" aria-label="Shop by category">
+          {categories.map((cat) => (
+            <Link
+              className="category-link"
+              to={`/shop?category=${encodeURIComponent(cat.title)}`}
+              aria-label={`Shop ${cat.title}`}
+              key={cat.title}
+            >
+              <CategoryCard title={cat.title} image={cat.image} />
+            </Link>
           ))}
         </div>
       </div>

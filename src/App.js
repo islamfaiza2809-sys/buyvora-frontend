@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 
 /* ===== COMMON COMPONENTS ===== */
 import Navbar from "./components/Navbar";
@@ -24,11 +24,13 @@ import AdminOrders from "./admin/pages/Orders";
 import AdminUsers from "./admin/pages/Users";
 import AdminCategories from "./admin/pages/Categories";
 
-function App() {
+function AppRoutes() {
+  const { pathname } = useLocation();
+  const showStoreChrome = !pathname.startsWith("/admin");
+
   return (
-    <BrowserRouter>
-      {/* NAVBAR */}
-      <Navbar />
+    <>
+      {showStoreChrome && <Navbar />}
 
       <Routes>
         {/* ===== USER ROUTES ===== */}
@@ -59,8 +61,15 @@ function App() {
         </Route>
       </Routes>
 
-      {/* FOOTER */}
-      <Footer />
+      {showStoreChrome && <Footer />}
+    </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

@@ -31,9 +31,12 @@ function Contact() {
             <h2 className="contact-card-title">Send Us Message</h2>
 
             <form className="contact-form">
-              <input type="text" placeholder="Name *" required />
-              <input type="email" placeholder="Email *" required />
-              <textarea placeholder="Comment *" rows="5" required />
+              <label htmlFor="contact-name">Name *</label>
+              <input id="contact-name" type="text" placeholder="Name *" required />
+              <label htmlFor="contact-email">Email *</label>
+              <input id="contact-email" type="email" placeholder="Email *" required />
+              <label htmlFor="contact-comment">Comment *</label>
+              <textarea id="contact-comment" placeholder="Comment *" rows="5" required />
 
               <button type="submit" className="send-btn">
                 SEND

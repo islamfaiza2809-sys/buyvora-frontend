@@ -54,25 +54,32 @@ function Login() {
 
         {/* FORM CARD */}
         <div className="auth-card">
+          <p className="auth-form-eyebrow">Your account</p>
           <h2>Welcome Back</h2>
           <p className="auth-sub">Login to continue shopping</p>
 
-          {error && <p className="error">{error}</p>}
+          {error && <p className="error auth-error" role="alert">{error}</p>}
 
           <form className="auth-form" onSubmit={handleLogin}>
+            <label htmlFor="login-email">Email address</label>
             <input
+              id="login-email"
               type="email"
               placeholder="Email address"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              autoComplete="email"
               required
             />
 
+            <label htmlFor="login-password">Password</label>
             <input
+              id="login-password"
               type="password"
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              autoComplete="current-password"
               required
             />
 

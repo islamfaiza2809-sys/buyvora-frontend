@@ -1,5 +1,6 @@
 import HeroSection from "../sections/HeroSection";
 import CategoriesSection from "../sections/CategoriesSection";
+import HomeProductsSection from "../sections/HomeProductsSection";
 import FeaturedCollectionsSection from "../sections/FeaturedCollectionsSection";
 import FeaturedPromoSection from "../sections/FeaturedPromoSection";
 import PromoBannerSection from "../sections/PromoBannerSection";
@@ -10,9 +11,10 @@ import FeaturesSection from "../sections/FeaturesSection";
 
 function Home() {
   return (
-    <>
+    <main className="home-page">
       <HeroSection />
       <CategoriesSection />
+      <HomeProductsSection showFeatured={false} />
       <FeaturedCollectionsSection />
       <FeaturedPromoSection />
       <PromoBannerSection />
@@ -20,7 +22,7 @@ function Home() {
       <InstagramPreviewSection />
       <NewsletterSection />
       <FeaturesSection />
-    </>
+    </main>
   );
 }
 

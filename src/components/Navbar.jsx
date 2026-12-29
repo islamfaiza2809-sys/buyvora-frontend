@@ -1,62 +1,121 @@
+import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import {
+  FaBars,
+  FaChevronDown,
+  FaSearch,
+  FaShoppingBag,
+  FaTimes,
+  FaUser,
+} from "react-icons/fa";
+import { useCart } from "../context/CartContext";
 import logo from "../assets/images/logo.png";
 
-function Navbar() {
-  // eslint-disable-next-line
-  const [search, setSearch] = useState("");
-  // eslint-disable-next-line
-  const navigate = useNavigate();
+const categories = [
+  "Clothing",
+  "Electronics",
+  "Furniture",
+  "Beauty",
+  "Kids",
+  "Accessories",
+  "Foods",
+  "Shoes",
+];
 
-  const closeNavbar = () => {
-    const nav = document.getElementById("buyvoraNavbar");
-    if (nav && nav.classList.contains("show")) {
-      nav.classList.remove("show");
-    }
+const primaryLinks = [
+  { name: "Home", path: "/", end: true },
+  { name: "Shop", path: "/shop" },
+  { name: "About", path: "/about" },
+  { name: "Contact", path: "/contact" },
+];
+
+function Navbar() {
+  const [search, setSearch] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [categoriesOpen, setCategoriesOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const navigate = useNavigate();
+  const { cart } = useCart();
+
+  const cartQuantity = cart.reduce((quantity, item) => {
+    const itemQuantity = Number(item.qty);
+    return (
+      quantity +
+      (Number.isFinite(itemQuantity) && itemQuantity > 0 ? itemQuantity : 1)
+    );
+  }, 0);
+  const displayedQuantity = cartQuantity > 99 ? "99+" : cartQuantity;
+
+  const closeMenus = () => {
+    setMenuOpen(false);
+    setCategoriesOpen(false);
+    setAccountOpen(false);
+  };
+
+  useEffect(() => {
+    if (!menuOpen && !categoriesOpen && !accountOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        setCategoriesOpen(false);
+        setAccountOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen, categoriesOpen, accountOpen]);
+
+  const submitSearch = (event) => {
+    event.preventDefault();
+    const query = search.trim();
+    if (!query) return;
+
+    navigate(`/shop?search=${encodeURIComponent(query)}`);
+    closeMenus();
   };
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-custom sticky-top">
+    <nav
+      className="navbar navbar-expand-lg navbar-custom buyvora-header sticky-top"
+      aria-label="Main navigation"
+    >
       <div className="container-fluid">
-
-        {/* LOGO */}
         <NavLink
-          className="navbar-brand d-flex align-items-center fw-bold"
+          className="buyvora-brand"
           to="/"
-          onClick={closeNavbar}
+          onClick={closeMenus}
+          aria-label="Buyvora home"
         >
-          <img src={logo} alt="Buyvora Logo" className="logo-img" />
-          <span className="ms-2">BUYVORA</span>
+          <img src={logo} alt="" className="buyvora-brand-mark" />
+          <span className="buyvora-wordmark">BUYVORA</span>
         </NavLink>
 
-        {/* MOBILE TOGGLE */}
         <button
-          className="navbar-toggler"
+          className="buyvora-menu-toggle"
           type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#buyvoraNavbar"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="buyvora-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
         >
-          <span className="navbar-toggler-icon"></span>
+          {menuOpen ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
         </button>
 
-        <div className="collapse navbar-collapse" id="buyvoraNavbar">
-
-          {/* MAIN LINKS */}
-          <ul className="navbar-nav mx-auto align-items-lg-center mobile-nav">
-
-            {[
-              { name: "Home", path: "/" },
-              { name: "Shop", path: "/shop" },
-              { name: "About", path: "/about" },
-              { name: "Contact", path: "/contact" },
-            ].map((item) => (
-              <li className="nav-item" key={item.name}>
+        <div
+          className={`buyvora-nav-panel${menuOpen ? " is-open" : ""}`}
+          id="buyvora-navigation"
+        >
+          <ul className="buyvora-primary-nav">
+            {primaryLinks.map((item) => (
+              <li key={item.path}>
                 <NavLink
                   to={item.path}
-                  end
-                  onClick={closeNavbar}
+                  end={item.end}
+                  onClick={closeMenus}
                   className={({ isActive }) =>
-                    `nav-link ${isActive ? "active-nav-link" : ""}`
+                    `buyvora-nav-link${isActive ? " is-active" : ""}`
                   }
                 >
                   {item.name}
@@ -64,78 +123,93 @@ function Navbar() {
               </li>
             ))}
 
-            {/* CATEGORIES */}
-            <li className="nav-item dropdown">
-              <span
-                className="nav-link dropdown-toggle"
-                role="button"
-                data-bs-toggle="dropdown"
+            <li
+              className={`buyvora-dropdown${categoriesOpen ? " is-open" : ""}`}
+            >
+              <button
+                className="buyvora-nav-link buyvora-dropdown-toggle"
+                type="button"
+                aria-expanded={categoriesOpen}
+                aria-controls="buyvora-category-menu"
+                onClick={() => setCategoriesOpen((open) => !open)}
               >
                 Categories
-              </span>
-
-              <ul className="dropdown-menu dropdown-menu-center shadow">
-                {[
-                  "Clothing",
-                  "Electronics",
-                  "Furniture",
-                  "Beauty",
-                  "Kids",
-                  "Accessories",
-                  "Foods",
-                  "Shoes",
-                ].map((cat) => (
-                  <li key={cat}>
-                    <NavLink
-                      className="dropdown-item"
-                      to={`/shop?cat=${cat.toLowerCase()}`}
-                      onClick={closeNavbar}
+                <FaChevronDown aria-hidden="true" />
+              </button>
+              <ul className="buyvora-dropdown-menu" id="buyvora-category-menu">
+                {categories.map((category) => (
+                  <li key={category}>
+                    <Link
+                      to={`/shop?category=${encodeURIComponent(category)}`}
+                      onClick={closeMenus}
                     >
-                      {cat}
-                    </NavLink>
+                      {category}
+                    </Link>
                   </li>
                 ))}
               </ul>
             </li>
           </ul>
 
-          {/* RIGHT SIDE */}
-          <ul className="navbar-nav align-items-center">
-            <li className="nav-item position-relative me-3">
-              <Link
-                className="nav-link cart-icon"
-                to="/cart"
-                onClick={closeNavbar}
-              >
-                🛒 <span className="cart-badge">0</span>
-              </Link>
-            </li>
+          <div className="buyvora-header-actions">
+            <form className="buyvora-search" onSubmit={submitSearch} role="search">
+              <label className="visually-hidden" htmlFor="buyvora-search-input">
+                Search products
+              </label>
+              <input
+                id="buyvora-search-input"
+                type="search"
+                placeholder="Search products"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+              />
+              <button type="submit" aria-label="Submit product search">
+                <FaSearch aria-hidden="true" />
+              </button>
+            </form>
 
-            <li className="nav-item">
-              <NavLink
-                className={({ isActive }) =>
-                  `btn btn-outline-dark me-2 ${isActive ? "active-btn" : ""}`
-                }
-                to="/login"
-                onClick={closeNavbar}
+            <div
+              className={`buyvora-account${accountOpen ? " is-open" : ""}`}
+            >
+              <button
+                className="buyvora-icon-link"
+                type="button"
+                aria-label="Account options"
+                aria-expanded={accountOpen}
+                aria-controls="buyvora-account-menu"
+                onClick={() => setAccountOpen((open) => !open)}
               >
-                Login
-              </NavLink>
-            </li>
+                <FaUser aria-hidden="true" />
+                <span>Account</span>
+                <FaChevronDown className="buyvora-account-chevron" aria-hidden="true" />
+              </button>
+              <div className="buyvora-account-menu" id="buyvora-account-menu">
+                <NavLink to="/login" onClick={closeMenus}>
+                  Login
+                </NavLink>
+                <NavLink to="/register" onClick={closeMenus}>
+                  Create account
+                </NavLink>
+              </div>
+            </div>
 
-            <li className="nav-item">
-              <NavLink
-                className={({ isActive }) =>
-                  `btn btn-dark ${isActive ? "active-btn-dark" : ""}`
-                }
-                to="/register"
-                onClick={closeNavbar}
-              >
-                Register
-              </NavLink>
-            </li>
-          </ul>
-
+            <Link
+              className="buyvora-icon-link buyvora-cart-link"
+              to="/cart"
+              onClick={closeMenus}
+              aria-label={`Shopping cart, ${cartQuantity} ${
+                cartQuantity === 1 ? "item" : "items"
+              }`}
+            >
+              <span className="buyvora-cart-icon">
+                <FaShoppingBag aria-hidden="true" />
+                <span className="buyvora-cart-count" aria-hidden="true">
+                  {displayedQuantity}
+                </span>
+              </span>
+              <span>Bag</span>
+            </Link>
+          </div>
         </div>
       </div>
     </nav>

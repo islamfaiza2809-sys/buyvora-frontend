@@ -10,14 +10,17 @@ function FeaturedPromo() {
 
         {/* Image */}
         <div className="featured-promo-image">
-          <img src={promoImage} alt="Exclusive Jackets" />
+          <img src={promoImage} alt="Buyvora exclusive jacket collection" />
         </div>
 
         {/* Content */}
         <div className="featured-promo-content">
-          <h2>The Exclusive Jackets – Starting at just Rs.2000</h2>
-
-          <p>
+          <p className="featured-promo-eyebrow">The outerwear edit</p>
+          <h2>The Exclusive Jackets</h2>
+          <p className="featured-promo-price">
+            Starting at just <strong>Rs.2000</strong>
+          </p>
+          <p className="featured-promo-description">
             Crafted for comfort, designed for impact — this outerwear piece
             redefines everyday style. Our best-selling jacket brings warmth,
             versatility, and edge to any outfit.

@@ -7,6 +7,8 @@ import {
   FaTruck,
   FaUsers,
 } from "react-icons/fa";
+import storyFashionImage from "../assets/images/coll1.png";
+import storyHomeImage from "../assets/images/coll2.jpg";
 
 function About() {
   return (
@@ -69,12 +71,21 @@ function About() {
 
       {/* PURPOSE SECTION */}
       <section className="about-purpose">
-        <h2>Our Purpose, Your Lifestyle</h2>
-        <p className="about-purpose-sub">
-          At Buyvora, everything we offer starts with you — your needs, your
-          convenience, and your trust in a platform that delivers quality across
-          fashion, lifestyle, and everyday essentials.
-        </p>
+        <div className="about-purpose-editorial">
+          <div className="about-editorial-images">
+            <img src={storyFashionImage} alt="Fashion collection" />
+            <img src={storyHomeImage} alt="Home and lifestyle collection" />
+          </div>
+          <div className="about-purpose-copy">
+            <p className="about-editorial-eyebrow">A little about our approach</p>
+            <h2>Our Purpose, Your Lifestyle</h2>
+            <p className="about-purpose-sub">
+              At Buyvora, everything we offer starts with you — your needs, your
+              convenience, and your trust in a platform that delivers quality across
+              fashion, lifestyle, and everyday essentials.
+            </p>
+          </div>
+        </div>
 
         <div className="purpose-card-wrapper">
           <div className="purpose-card-1">
